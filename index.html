@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>A Ordem dos Renascidos</title>
+    <meta name="claude:search"
+        content="Site do conto A Ordem dos Renascidos com uma visual novel jogável. O leitor avança pelos diálogos, faz escolhas e salva o progresso, num visual de fantasia sombria e gelada.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Cormorant+SC:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="hero">
+        <img src="img/capa.jpg" alt="Capa: sete figuras encapuzadas diante de um símbolo rúnico nas montanhas">
+        <div>
+            <h1>A Ordem dos Renascidos</h1>
+            <p>Os Manuscritos do Véu, volume I, de Waliston Euripedes</p>
+            <blockquote>“A morte é uma porta. O esquecimento, seu verdadeiro guardião.”</blockquote>
+            <button id="novo">Começar a história</button> <button id="continuar" class="sec" hidden>Continuar
+                leitura</button> <a class="botao" href="https://drive.google.com/file/d/1Q_-8H9dF0-5CHx_lWCuSrBI7Z5nWenD6/view?usp=drive_link">Ler o conto</a>
+        </div>
+    </header>
+    <main>
+
+        <section>
+            <h2>Capítulos</h2>
+            <ol id="capitulos"></ol>
+        </section>
+        <section>
+            <h2>Nota do autor</h2>
+            <p>Obra ficcional ambientada em Tamriel, inspirada em The Elder Scrolls. A Ordem, seus personagens e
+                manuscritos são criações originais e não constituem lore oficial.</p>
+        </section>
+    </main>
+    <div id="jogo" hidden role="dialog" aria-label="Visual novel">
+        <div id="fundo"></div>
+        <div class="neve"></div>
+        <nav><span id="titulo"></span><button id="hist" class="sec">Histórico</button><button id="sair"
+                class="sec">Sair</button></nav>
+        <div id="log" hidden></div>
+        <div id="escolhas"></div>
+        <div id="caixa" tabindex="0"><img id="retrato" alt="" hidden><strong id="nome"></strong>
+            <p id="texto" aria-hidden="true"></p><small>Clique, Enter ou Espaço para avançar</small>
+        </div>
+        <div id="leitor" aria-live="polite"></div>
+        <div id="palco">
+            <div class="ator" id="ator-e"></div>
+            <div id="objeto"></div>
+            <div class="ator" id="ator-d"></div>
+        </div>
+    </div>
+    <script src="historia/livro1.js"></script>
+    <script src="historia/livro2.js"></script>
+    <script src="js/arte.js"></script>
+    <script src="js/engine.js"></script>
+</body>
+
+</html>
