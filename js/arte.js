@@ -1,58 +1,185 @@
-// Personagens e objetos desenhados em SVG. Novo personagem: adicione uma entrada em ELENCO.
-window.Palco=(()=>{
-const olhos=(c="#1b1410")=>`<circle cx="88" cy="92" r="3" fill="${c}"/><circle cx="112" cy="92" r="3" fill="${c}"/>`;
-const rosto=(pele,extra="")=>`<ellipse cx="100" cy="95" rx="32" ry="40" fill="${pele}"/><g class="olhos">${olhos()}</g>${extra}`;
-const manto=(c,b)=>`<path d="M62 135Q100 118 138 135L178 420H22Z" fill="${c}"/><path d="M100 140V420" stroke="${b}" stroke-width="3" fill="none"/>`;
-const capuz=c=>`<path d="M46 150Q38 35 100 25Q162 35 154 150Q130 125 135 90Q128 55 100 55Q72 55 65 90Q70 125 46 150Z" fill="${c}"/>`;
-const sete=(x,y,r,c)=>`<g stroke="${c}" stroke-width="2" fill="none"><circle cx="${x}" cy="${y}" r="${r/3}"/>${[0,1,2,3,4,5,6].map(i=>{const a=i*Math.PI*2/7;return`<path d="M${x+Math.cos(a)*r/3} ${y+Math.sin(a)*r/3}L${x+Math.cos(a)*r} ${y+Math.sin(a)*r}"/>`}).join("")}</g>`;
-const ELENCO={
-"Soren":{lado:"e"},"Edran":{lado:"d"},
-"Estranho":{lado:"d",svg:manto("#232a24","#55634f")+'<ellipse cx="100" cy="95" rx="34" ry="42" fill="#0a0c0b"/><g class="olhos">'+olhos("#d8c27a")+'</g>'+capuz("#2f392f")+'<circle cx="100" cy="240" r="24" fill="#b99b55"/>'+sete(100,240,19,"#3a2c10")},
-"Figura sem rosto":{lado:"d",svg:manto("#2b2b3d","#9fc4e8")+'<ellipse cx="100" cy="95" rx="32" ry="42" fill="#cfd8e6"/>'+capuz("#3b3b52")+'<g class="brilho">'+sete(100,230,32,"#9fe0ff")+'</g>'},
-"Viajante":{lado:"e",svg:manto("#33302d","#776a58")+rosto("#b98a6a")+capuz("#4a433b")+'<path d="M62 122Q100 145 138 122L140 150Q100 170 60 150Z" fill="#7c2f2f"/>'},
-"Curandeira":{lado:"d",svg:manto("#3d4a32","#a9b77a")+rosto("#b9805e",'<path d="M67 95Q60 45 100 50Q142 45 133 95Q122 62 100 62Q78 62 67 95" fill="#ddd8cc"/><path d="M128 85q28 40 8 105" stroke="#ddd8cc" stroke-width="14" fill="none" stroke-linecap="round"/>')+'<path d="M55 140Q100 200 145 140L160 230Q100 260 40 230Z" fill="#6a4a5a"/>'}
-};
-const O=(d)=>`<svg viewBox="0 0 200 200" aria-hidden="true">${d}</svg>`;
-const OBJETOS=[
-[/sal negro/i,O([30,55,80,100,122,147,170].map((x,i)=>`<path d="M${x} ${95+i%2*20}l9-11 8 12-9 8Z" fill="#111" stroke="#9fc4e8"/>`).join(""))],
-[/porta/i,O('<path d="M40 190V70Q100-10 160 70V190Z" fill="#7a5527" stroke="#d6a95a" stroke-width="5"/><path d="M100 30V190" stroke="#2b1b08" stroke-width="3"/>'+sete(100,110,38,"#f0d08a"))],
-[/moeda/i,O('<circle cx="100" cy="100" r="78" fill="#a98b4c" stroke="#e5ce8d" stroke-width="7"/>'+sete(100,100,58,"#33260d"))],
-[/sarcófago/i,O('<path d="M60 20h80l25 45-25 120H60L35 65Z" fill="#454d5b" stroke="#9fc4e8" stroke-width="3"/>'+sete(100,80,30,"#9fe0ff"))],
-[/manuscrito/i,O('<path d="M20 45l80 15 80-15v110l-80 15-80-15Z" fill="#c9b48a"/><path d="M100 60v110M35 75l50 9M35 100l50 9M35 125l50 9" stroke="#5a4525" stroke-width="3"/>'+sete(140,105,28,"#3a2a10"))],
-[/sete linhas|símbolo|pilares|nichos/i,O(sete(100,100,85,"#bfe0ff"))]
-];
-const $=id=>document.getElementById(id), calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let timer,final="";
-const OFICIAL={"Soren":"soren","Edran":"edran"};
-// rostos das fichas: 0 sério, 1 grito (Soren) / pensativo (Edran), 2 cabisbaixo (Soren) / surpreso (Edran), 3 atento (Soren) / cabisbaixo (Edran)
-function rosto2(n,t){const s=n==="Soren";
-  if(/!/.test(t))return s?1:2;
-  if(/não sei|talvez|hesit/i.test(t))return s?2:3;
-  if(/\?/.test(t))return s?3:1;
-  return 0}
-function ator(nome){
-  const p=ELENCO[nome]||{lado:nome==="Soren"?"e":"d"},slot=$("ator-"+p.lado);
-  if(slot.dataset.nome!==nome){slot.dataset.nome=nome;slot.innerHTML=OFICIAL[nome]?`<img src="img/${OFICIAL[nome]}.webp" alt="${nome}">`:`<svg viewBox="0 0 200 420" role="img" aria-label="${nome}">${p.svg}</svg>`;}
-}
-function completar(){if(!timer)return false;clearInterval(timer);timer=null;$("texto").textContent=final;return true}
-function mostrar(nome,t,cap){
-  completar();
-  if(ELENCO[nome])ator(nome);
-  else if(!nome)[[/Soren|ferreiro/,"Soren"],[/Edran/,"Edran"],[/estranho|desconhecido/i,"Estranho"],[/viajante/i,cap?"Edran":"Viajante"],[/curandeira/i,"Curandeira"]].forEach(([r,n])=>r.test(t)&&ator(n));
-  const lado=ELENCO[nome]?.lado;
-  $("caixa").className=lado?"balao "+lado:nome?"escrito":"legenda";
-  for(const l of "ed")$("ator-"+l).classList.toggle("apagado",!!nome&&l!==lado);
-  const obj=OBJETOS.find(([r])=>r.test(t));
-  $("objeto").innerHTML=obj?obj[1]:"";
-  $("leitor").textContent=(nome?nome+": ":"")+t;
-  const r=$("retrato");r.hidden=!OFICIAL[nome];if(OFICIAL[nome])r.src=`img/${OFICIAL[nome]}${rosto2(nome,t)}.jpg`;
-  const c=$("caixa");c.style.animation="none";c.offsetWidth;c.style.animation="";
-  final=t;
-  if(calmo){$("texto").textContent=t;return}
-  let n=0;$("texto").textContent="";
-  timer=setInterval(()=>{$("texto").textContent=t.slice(0,++n);if(n>=t.length)completar()},18);
-}
-function limpar(){completar();for(const l of "ed"){const s=$("ator-"+l);s.innerHTML="";delete s.dataset.nome}$("objeto").innerHTML="";
-  const j=$("jogo");j.classList.remove("entra");j.offsetWidth;j.classList.add("entra")}
-return{mostrar,limpar,completar};
+// Elenco, símbolo e objetos da visual novel.
+// O Viajante usa a silhueta visual de Soren, mas permanece sem nome no prólogo.
+window.Palco = (() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null;
+  let finalText = "";
+
+  function sigilPaths(cx, cy, radius, innerRadius, color) {
+    const paths = [];
+    for (let i = 0; i < 7; i += 1) {
+      const angle = -Math.PI / 2 + (i * Math.PI * 2) / 7;
+      const x1 = cx + Math.cos(angle) * innerRadius;
+      const y1 = cy + Math.sin(angle) * innerRadius;
+      const x2 = cx + Math.cos(angle) * radius;
+      const y2 = cy + Math.sin(angle) * radius;
+      paths.push('<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '"/>');
+    }
+    return '<g fill="none" stroke="' + color + '" stroke-width="3" stroke-linecap="round">' +
+      paths.join("") +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + innerRadius + '" stroke-width="2.5"/>' +
+      '</g>';
+  }
+
+  function hoodedFigure(accent, faceless) {
+    const face = faceless
+      ? '<path d="M112 111 Q160 62 208 111 L198 213 Q160 242 122 213Z" fill="#020407"/>'
+      : '<path d="M125 124 Q160 102 195 124 L188 197 Q160 217 132 197Z" fill="#10151b"/>';
+    return '<svg viewBox="0 0 320 560" role="img" aria-label="' + (faceless ? "Presença encapuzada sem rosto" : "Figura encapuzada") + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<defs><linearGradient id="cloak-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#293443"/><stop offset=".55" stop-color="#111821"/><stop offset="1" stop-color="#05080d"/></linearGradient></defs>' +
+      '<path d="M104 205 Q72 249 38 530 Q160 570 282 530 Q248 249 216 205 Q196 229 160 233 Q124 229 104 205Z" fill="url(#cloak-shade)" stroke="' + accent + '" stroke-opacity=".45" stroke-width="3"/>' +
+      '<path d="M100 206 Q73 78 160 34 Q247 78 220 206 Q201 168 190 121 Q174 93 160 92 Q146 93 130 121 Q119 168 100 206Z" fill="#101720" stroke="' + accent + '" stroke-opacity=".55" stroke-width="3"/>' +
+      face +
+      '<path d="M110 217 Q160 262 210 217" fill="none" stroke="' + accent + '" stroke-opacity=".55" stroke-width="3"/>' +
+      '<path d="M160 235 L160 510" stroke="' + accent + '" stroke-opacity=".25" stroke-width="2"/>' +
+      sigilPaths(160, 330, 38, 11, accent) +
+      '<path d="M72 285 Q160 330 248 285" fill="none" stroke="' + accent + '" stroke-opacity=".22" stroke-width="2"/>' +
+      '</svg>';
+  }
+
+  const cast = {
+    "Soren": { side: "left", src: "soren.webp", portrait: "soren" },
+    "Edran": { side: "right", src: "edran.webp", portrait: "edran" },
+    "Viajante": { side: "left", src: "soren.webp", memory: true },
+    "A Presença": { side: "right", kind: "shadow", svg: hoodedFigure("#9eacc0", true) },
+    "Estranho": { side: "right", kind: "generic", svg: hoodedFigure("#9a916e", true) },
+    "Curandeira": { side: "right", kind: "generic", svg: hoodedFigure("#9b9e82", false) },
+    "Maeric": { side: "right", kind: "generic", svg: hoodedFigure("#9a806b", true) },
+    "O Primeiro": { side: "left", kind: "generic", svg: hoodedFigure("#b49a70", true) },
+    "A Vigília": { side: "right", kind: "generic", svg: hoodedFigure("#9bacc0", true) },
+    "O Sem-Nome": { side: "left", kind: "generic", svg: hoodedFigure("#7d8792", true) },
+    "O Portador": { side: "right", kind: "generic", svg: hoodedFigure("#a78a69", true) },
+    "A Cinzenta": { side: "left", kind: "generic", svg: hoodedFigure("#a7a9a5", true) },
+    "O Peregrino": { side: "right", kind: "generic", svg: hoodedFigure("#8297a8", true) },
+    "O Último": { side: "left", kind: "generic", svg: hoodedFigure("#b49a70", true) }
+  };
+
+  const sigil = '<svg viewBox="0 0 200 200" aria-hidden="true">' + sigilPaths(100, 100, 83, 23, "#c1a47b") + '</svg>';
+
+  function objectMarkup(text) {
+    if (/sal negro/i.test(text)) {
+      return '<svg viewBox="0 0 200 150" aria-hidden="true"><g fill="#10151c" stroke="#9aa9b8" stroke-width="2"><path d="M22 112L38 61L54 104Z"/><path d="M67 120L82 38L103 116Z"/><path d="M113 117L132 52L151 115Z"/><path d="M148 122L164 77L181 124Z"/></g></svg>';
+    }
+    if (/moeda/i.test(text)) {
+      return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="#92784d" stroke="#d3bb8c" stroke-width="7"/>' + sigilPaths(100, 100, 65, 18, "#241d14") + '</svg>';
+    }
+    if (/sarcófago|túmulo|sepulcro/i.test(text)) {
+      return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M58 20H142L171 63L145 181H55L29 63Z" fill="#283443" stroke="#9caec0" stroke-width="4"/><path d="M100 31V172" stroke="#687b8d" stroke-width="2"/>' + sigilPaths(100, 100, 34, 10, "#c0a77f") + '</svg>';
+    }
+    if (/porta|passagem|oitavo lugar/i.test(text)) {
+      return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 190V82Q100 -12 170 82V190Z" fill="#111922" stroke="#a88c68" stroke-width="6"/><path d="M100 42V190" stroke="#5f5141" stroke-width="3"/>' + sigilPaths(100, 112, 44, 13, "#c4ab83") + '</svg>';
+    }
+    if (/manuscrito|página|livro/i.test(text)) {
+      return '<svg viewBox="0 0 200 170" aria-hidden="true"><path d="M18 28L98 43L182 28V143L100 160L18 143Z" fill="#b7a27e" stroke="#463a2c" stroke-width="4"/><path d="M100 43V160M34 62L83 71M34 87L83 96M34 112L83 121M117 71L166 62M117 96L166 87M117 121L166 112" stroke="#5c4c36" stroke-width="3"/>' + sigilPaths(143, 96, 23, 7, "#57462f") + '</svg>';
+    }
+    if (/símbolo|sete linhas|pilares|círculo vazio/i.test(text)) return sigil;
+    return "";
+  }
+
+  function showActor(name) {
+    const entry = cast[name];
+    if (!entry) return null;
+
+    const slot = $("ator-" + (entry.side === "left" ? "e" : "d"));
+    const classNames = ["ator", entry.side === "left" ? "actor-left" : "actor-right"];
+    if (entry.kind) classNames.push(entry.kind);
+    if (entry.memory) classNames.push("memory");
+    slot.className = classNames.join(" ");
+    slot.dataset.name = name;
+
+    if (entry.src) {
+      slot.innerHTML = '<img src="img/' + entry.src + '" alt="' + name + '">';
+    } else {
+      slot.innerHTML = entry.svg;
+    }
+    return entry;
+  }
+
+  function completeTyping() {
+    if (!timer) return false;
+    clearInterval(timer);
+    timer = null;
+    $("texto").textContent = finalText;
+    return true;
+  }
+
+  function show(name, text) {
+    completeTyping();
+
+    const entry = name ? showActor(name) : null;
+    if (entry) {
+      for (const side of ["e", "d"]) {
+        const slot = $("ator-" + side);
+        const isSpeaker = (entry.side === "left" && side === "e") || (entry.side === "right" && side === "d");
+        slot.classList.toggle("dim", !isSpeaker);
+      }
+      $("caixa").className = "dialogue-box speaker-" + entry.side;
+    } else if (name) {
+      $("caixa").className = "dialogue-box speaker-narration";
+    } else {
+      $("caixa").className = "dialogue-box";
+      $("ator-e").classList.remove("dim");
+      $("ator-d").classList.remove("dim");
+    }
+
+    $("nome").textContent = name || "";
+    $("leitor").textContent = (name ? name + ": " : "") + text;
+    $("objeto").innerHTML = objectMarkup(text);
+
+    const portrait = $("retrato");
+    if (entry && entry.portrait) {
+      portrait.hidden = false;
+      portrait.src = "img/" + entry.portrait + expressionIndex(entry.portrait, text) + ".jpg";
+      portrait.alt = "Retrato de " + name;
+    } else {
+      portrait.hidden = true;
+      portrait.removeAttribute("src");
+      portrait.alt = "";
+    }
+
+    finalText = text;
+    $("texto").textContent = "";
+    if (reducedMotion || !text) {
+      $("texto").textContent = text;
+      return;
+    }
+
+    let visible = 0;
+    timer = window.setInterval(() => {
+      visible += 1;
+      $("texto").textContent = text.slice(0, visible);
+      if (visible >= text.length) completeTyping();
+    }, 17);
+  }
+
+  function expressionIndex(character, text) {
+    if (/!/.test(text)) return character === "soren" ? 1 : 2;
+    if (/não sei|talvez|hesit|não compreendo/i.test(text)) return character === "soren" ? 2 : 3;
+    if (/\?/.test(text)) return character === "soren" ? 3 : 1;
+    return 0;
+  }
+
+  function clearStage() {
+    completeTyping();
+    ["e", "d"].forEach((side) => {
+      const slot = $("ator-" + side);
+      slot.innerHTML = "";
+      slot.className = "ator " + (side === "e" ? "actor-left" : "actor-right");
+      delete slot.dataset.name;
+    });
+    $("objeto").innerHTML = "";
+    $("nome").textContent = "";
+    $("texto").textContent = "";
+    $("retrato").hidden = true;
+    $("retrato").removeAttribute("src");
+  }
+
+  return {
+    mostrar: show,
+    limpar: clearStage,
+    completar: completeTyping
+  };
 })();
