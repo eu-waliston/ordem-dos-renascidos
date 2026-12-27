@@ -68,7 +68,7 @@ HISTORIA.push(
   {
     titulo: "25. A Porta Além da Morte", fundo: "portal", falas: [
       "O sarcófago se abre sem ruído. Não há corpo em seu interior, apenas uma superfície escura que reflete a câmara como se fosse vista do outro lado.",
-      "No reflexo, Soren vê os sete fundadores. Não são sombras distantes, mas pessoas cansadas, assustadas e imperfeitas.",
+      "No reflexo, Soren vê os sete fundadores. Não são sombras distantes, mas pessoas cansadas, assustadas e imperfeitas. O reflexo não acompanha seus movimentos. Parece mostrar um lugar que existe ao mesmo tempo que a cripta e muito além dela.",
       "O Último|Você voltou.",
       "O Último explica que a porta nunca foi criada para trazer alguém de volta. É mais antiga do que a própria Ordem. Os fundadores interpretaram sua natureza de maneira equivocada.",
       "Acreditavam ter encontrado uma passagem. Na realidade, haviam encontrado um limite.",
@@ -94,7 +94,8 @@ HISTORIA.push(
       "Na última página, uma frase surge em tinta ainda úmida:",
       "Manuscrito|O ciclo não terminou; apenas mudou de guardião.",
       "Os dois deixam a cripta antes do amanhecer. Os sete nichos continuam vazios. O oitavo permanece fechado. Nenhum som vem de trás da placa, mas Soren não confunde silêncio com garantia.",
-      "Soren tenta retomar sua rotina em Kynesgrove. O passado encontra um lugar dentro dele, sem ocupar tudo aquilo que ainda precisa viver.",
+      "Edran guarda o manuscrito em uma caixa de ferro e decide não traduzir suas últimas páginas. Não sabe se o gesto é prudência ou medo.",
+      "Durante os dias seguintes, Soren tenta retomar sua rotina em Kynesgrove. O passado encontra um lugar dentro dele, sem ocupar tudo aquilo que ainda precisa viver.",
       "Muito longe dali, numa aldeia que não aparece nos mapas recentes, uma criança desperta durante a madrugada.",
       "Mãe|Teve um pesadelo?",
       "Criança|Sonhei com um homem. Ele estava me procurando.",
