@@ -66,10 +66,13 @@ window.Palco = (() => {
     if (/moeda/i.test(text)) {
       return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="#92784d" stroke="#d3bb8c" stroke-width="7"/>' + sigilPaths(100, 100, 65, 18, "#241d14") + '</svg>';
     }
+    if (/oitavo nicho|oitavo lugar|placa lisa|ausência deliberada/i.test(text)) {
+      return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M34 190V82Q100 -12 166 82V190Z" fill="#111922" stroke="#8793a1" stroke-width="6"/><rect x="65" y="74" width="70" height="116" rx="2" fill="#202a35" stroke="#9ba6b2" stroke-width="3"/><path d="M76 85H124M76 178H124" stroke="#596675" stroke-width="1.5"/></svg>';
+    }
     if (/sarcófago|túmulo|sepulcro/i.test(text)) {
       return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M58 20H142L171 63L145 181H55L29 63Z" fill="#283443" stroke="#9caec0" stroke-width="4"/><path d="M100 31V172" stroke="#687b8d" stroke-width="2"/>' + sigilPaths(100, 100, 34, 10, "#c0a77f") + '</svg>';
     }
-    if (/porta|passagem|oitavo lugar/i.test(text)) {
+    if (/porta|passagem/i.test(text)) {
       return '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 190V82Q100 -12 170 82V190Z" fill="#111922" stroke="#a88c68" stroke-width="6"/><path d="M100 42V190" stroke="#5f5141" stroke-width="3"/>' + sigilPaths(100, 112, 44, 13, "#c4ab83") + '</svg>';
     }
     if (/manuscrito|página|livro/i.test(text)) {
