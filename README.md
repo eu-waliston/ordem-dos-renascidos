@@ -1,8 +1,8 @@
 # A Ordem dos Renascidos
 
 <p align="center"><img src="img/capa.jpg" alt="Capa de A Ordem dos Renascidos" width="280"></p>
-<p align="center"><strong>Os Manuscritos do Véu · Volume I — O Despertar</strong><br>Uma fantasia sombria ambientada em Tamriel.</p>
-<p align="center"><a href="https://drive.google.com/file/d/1Q_-8H9dF0-5CHx_lWCuSrBI7Z5nWenD6/view?usp=drive_link">Ler o livro em PDF</a> · <a href="#visual-novel">Jogar a visual novel</a></p>
+<p align="center"><strong>Os Manuscritos do Véu · Volume I — O Despertar</strong><br>Segunda edição revisada · Fantasia sombria ambientada em Tamriel.</p>
+<p align="center"><a href="https://drive.google.com/file/d/1tTTG-Cj3fZ99W3LdjG0_ydy7LNQqHPuR/view?usp=sharing">Ler a segunda edição em PDF</a> · <a href="#visual-novel">Jogar a visual novel</a></p>
 
 ---
 
@@ -16,20 +16,20 @@ Em Skyrim, o antiquário Edran Varo encontra um manuscrito que não deveria exis
 
 ## Duas formas de acompanhar a história
 
-- **Livro em PDF:** leitura integral do Volume I, com prólogo, quatro livros e 26 capítulos.
+- **Livro em PDF:** segunda edição revisada do Volume I, com prólogo, quatro Partes e 26 capítulos.
 - **Visual novel:** adaptação interativa com cenários, personagens, escolhas pontuais e salvamento local.
 
-A visual novel acompanha a estrutura completa do Volume I. As escolhas oferecem pequenas variações de interação, sem alterar os acontecimentos centrais do manuscrito.
+A visual novel foi alinhada à segunda edição revisada: preserva o prólogo, as quatro Partes e os 26 capítulos, incorporando as alterações de continuidade e os detalhes narrativos da nova edição. As escolhas oferecem pequenas variações de interação, sem alterar os acontecimentos centrais do manuscrito.
 
 ## Estrutura do Volume I
 
 | Parte | Título | Capítulos |
 |---|---|---:|
 | Prólogo | O Homem que Morreu Duas Vezes | — |
-| Livro I | O Despertar | 1–7 |
-| Livro II | A Doutrina | 8–14 |
-| Livro III | O Pecado | 15–20 |
-| Livro IV | O Retorno | 21–26 |
+| Parte I | O Despertar | 1–7 |
+| Parte II | A Doutrina | 8–14 |
+| Parte III | O Pecado | 15–20 |
+| Parte IV | O Retorno | 21–26 |
 
 ### Personagens centrais
 
@@ -72,7 +72,7 @@ Acesse http://localhost:8000. Abrir index.html diretamente também funciona; o s
 ├── README.md
 ├── css/style.css
 ├── historia/
-│   ├── livro1.js   # Prólogo e capítulos 1–7
+│   ├── livro1.js   # Prólogo e Parte I — capítulos 1–7
 │   ├── livro2.js   # Capítulos 8–14
 │   ├── livro3.js   # Capítulos 15–20
 │   └── livro4.js   # Capítulos 21–26
