@@ -5,10 +5,10 @@
   const STORAGE_KEY = "ordem-renascidos";
   const groups = [
     { title: "Prólogo", range: "A abertura", start: 0, end: 0 },
-    { title: "Livro I — O Despertar", range: "Capítulos 1–7", start: 1, end: 7 },
-    { title: "Livro II — A Doutrina", range: "Capítulos 8–14", start: 8, end: 14 },
-    { title: "Livro III — O Pecado", range: "Capítulos 15–20", start: 15, end: 20 },
-    { title: "Livro IV — O Retorno", range: "Capítulos 21–26", start: 21, end: 26 }
+    { title: "Parte I — O Despertar", range: "Capítulos 1–7", start: 1, end: 7 },
+    { title: "Parte II — A Doutrina", range: "Capítulos 8–14", start: 8, end: 14 },
+    { title: "Parte III — O Pecado", range: "Capítulos 15–20", start: 15, end: 20 },
+    { title: "Parte IV — O Retorno", range: "Capítulos 21–26", start: 21, end: 26 }
   ];
 
   let chapterIndex = 0;
@@ -50,7 +50,7 @@
 
     if (saved && saved.completed) {
       continueButton.hidden = true;
-      status.textContent = "Volume I concluído · 26 capítulos percorridos";
+      status.textContent = "Segunda edição · Volume I concluído · 26 capítulos percorridos";
       return;
     }
 
@@ -59,9 +59,9 @@
       const current = window.HISTORIA[saved.chapterIndex];
       status.textContent = current
         ? "Progresso salvo · " + current.titulo
-        : "Prólogo + 26 capítulos disponíveis";
+        : "Segunda edição revisada · Prólogo + 26 capítulos disponíveis";
     } else {
-      status.textContent = "Prólogo + 26 capítulos disponíveis";
+      status.textContent = "Segunda edição revisada · Prólogo + 26 capítulos disponíveis";
     }
   }
 
