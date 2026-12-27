@@ -37,25 +37,25 @@ HISTORIA.push(
       "Ao afastar os fragmentos em torno da laje, Edran encontra uma cavidade estreita. Dentro há uma caixa de ferro, envolta em tecido escurecido. A fechadura cede após algumas tentativas. No interior repousa um manuscrito cujas páginas parecem feitas de pele curtida, embora sua origem seja impossível de identificar.",
       "Edran|Nenhum registro menciona um material como este.",
       "Ao erguer a lamparina, Edran percebe que a laje não projeta sombra: a luz alcança o chão ao redor, mas parece desaparecer sobre a superfície. Na primeira folha, uma mão desconhecida escreveu: “A morte é uma porta; o esquecimento, seu guardião.”",
-      "Abaixo da frase está o mesmo símbolo da carta. Edran aproxima a lamparina, estuda as sete linhas e reproduz o desenho em seu caderno. Ao terminar, sente que o silêncio da câmara mudou. Não há ruído, mas ele tem a impressão de que acabou de responder a alguém."
+      "Abaixo da frase está o mesmo símbolo da carta. Edran aproxima a lamparina, estuda as sete linhas e reproduz o desenho em seu caderno. Ao terminar, sente que o silêncio da câmara mudou. Não há ruído, mas ele tem a impressão de que acabou de responder a alguém. Guarda o manuscrito e torna a olhar para a carta. Agora suspeita que a mensagem não serviu apenas para conduzi-lo até a ruína, mas para confirmar que repetiria o símbolo. Ainda não sabe que a Ordem proibira aquele gesto havia séculos."
     ]
   },
   {
     titulo: "2. O Homem que Sonhava com Outra Vida",
     fundo: "sonho",
     falas: [
-      "Na aldeia de Kynesgrove vive Soren, um ferreiro que desperta com fuligem nas mãos e gosto de cinzas na boca.",
+      "Em Kynesgrove, Soren conhece o peso de cada ferramenta e o som do ferro sob o golpe certo. Suas mãos sabem medir o calor, corrigir uma lâmina torta e reconhecer uma peça mal temperada. Nas últimas semanas, porém, o trabalho deixou de lhe oferecer descanso. Desperta durante a madrugada com fuligem nas mãos e gosto de cinzas na boca.",
       "Seus sonhos mostram uma cidade de torres brancas, um mar sem lua e uma mulher que o chama por um nome que não é o seu.",
       "Soren|Eu conheço ruas onde nunca estive. E sinto falta de alguém que nunca conheci.",
       "Curandeira|Você tem ouvido vozes?",
       "Soren|Não de fora. Elas vêm de dentro, como pensamentos que esperaram muito tempo para serem lembrados.",
-      "Os sonhos começam a se transformar em lembranças: fechaduras que sabe abrir, ruas que reconhece e o luto por um filho que jamais teve.",
-      "Dias depois, um homem desconhecido chega à aldeia e deixa uma moeda antiga sobre a bancada do ferreiro.",
+      "A princípio, Soren trata aquilo como cansaço. Depois, os sonhos começam a acompanhá-lo durante o dia. Surgem como certezas isoladas: fechaduras que sabe abrir, ruas que reconhece e um luto intenso por um filho que jamais teve.",
+      "Naquela semana, um viajante chega à aldeia e pergunta por Soren. Veste roupas gastas pela estrada, mas não parece cansado. Observa a oficina sem demonstrar curiosidade pelas ferramentas e pergunta se o ferreiro costuma sonhar com lugares que nunca visitou.",
       "Soren pega a moeda. O metal está frio, apesar do calor da forja. Na superfície escurecida estão gravadas sete linhas convergindo para um círculo vazio.",
       "Estranho|Algumas lembranças não devem ser ignoradas. Mas também não devem ser perseguidas sem cautela.",
       "Soren|O que isso significa?",
       "Estranho|Voltarei quando for necessário.",
-      "O viajante desaparece pelas ruas da aldeia, deixando Soren com a moeda e perguntas que não sabe formular."
+      "O viajante observa Soren por mais alguns instantes, como se esperasse reconhecer nele algo que ainda não surgiu. Então desaparece pelas ruas de Kynesgrove, deixando a moeda e uma pergunta que o ferreiro não consegue afastar pelo resto do dia."
     ]
   },
   {
